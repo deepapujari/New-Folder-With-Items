@@ -14,11 +14,11 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
 from django.urls import path
-from portfolioapp import views
 from django.views.generic import RedirectView
+from portfolioapp import views
 
 urlpatterns = [
-    path('', RedirectView.as_view(url='/index/')),
+    path('', views.index, name='index'),
+    path('index/', RedirectView.as_view(pattern_name='index')),
 ]
